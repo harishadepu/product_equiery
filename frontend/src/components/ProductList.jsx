@@ -42,8 +42,11 @@ function ProductList() {
       </div>
 
       {/* Product Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredProducts.map(p => (
+      
+        {filteredProducts.length === 0 ? <p className="text-center text-gray-500 text-lg">
+          No products found
+        </p>
+: <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"> {filteredProducts.map(p => (
           <div
             key={p.id}
             className="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 p-4 flex flex-col items-center text-center"
@@ -70,7 +73,8 @@ function ProductList() {
             </Link>
           </div>
         ))}
-      </div>
+      </div>}
+        
     </div>
   );
 }
